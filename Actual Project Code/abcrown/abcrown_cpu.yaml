@@ -1,0 +1,11 @@
+# Minimal alpha-beta-CROWN config for ERAN's MNIST onnx nets on CPU.
+# onnx_path, vnnlib_path and timeout are passed on the command line by run_abcrown.py.
+general:
+  device: cpu
+model:
+  input_shape: [-1, 1, 28, 28]
+solver:
+  batch_size: 256
+  prune_after_crown: false  # without this, mnist_relu_3_50 crashed on the harder queries
+bab:
+  timeout: 60
